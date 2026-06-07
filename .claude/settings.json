@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "PowerShell(java --version 2>&1)",
+      "PowerShell(node --version 2>&1)",
+      "PowerShell(npm --version 2>&1)",
+      "Read(//c/xampp/mysql/bin/**)",
+      "PowerShell(Get-Process mysqld -ErrorAction SilentlyContinue)",
+      "PowerShell(mvn --version 2>&1)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/LENOVO/.m2/**)",
+      "PowerShell($mvn = \\(Get-ChildItem \"C:\\\\Users\\\\LENOVO\\\\.m2\\\\wrapper\\\\dists\\\\apache-maven-3.9.14\" -Recurse -Filter \"mvn.cmd\" | Select-Object -First 1\\).FullName; Write-Output $mvn; & $mvn --version 2>&1)",
+      "PowerShell(Get-Process -Name \"mysqld\" -ErrorAction SilentlyContinue)",
+      "PowerShell($MVN = \"C:\\\\Users\\\\LENOVO\\\\.m2\\\\wrapper\\\\dists\\\\apache-maven-3.9.14\\\\ed7edd442f634ac1c1ef5ba2b61b6d690b5221091f1a8e1123f5fadcc967520d\\\\bin\\\\mvn.cmd\"; $BACKEND = \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final-main\\\\esprit-connect-main\\\\esprit-connect\\\\auth\\\\backend\"; $env:MAIL_ENABLED = \"false\"; Start-Process \"cmd.exe\" -ArgumentList \"/k `\"`\"$MVN`\" -f `\"$BACKEND\\\\pom.xml`\" spring-boot:run`\"\" -WorkingDirectory $BACKEND; Write-Output \"Auth backend starting...\")",
+      "PowerShell($FRONTEND = \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final-main\\\\esprit-connect-main\\\\esprit-connect\\\\auth\\\\frontend\"; Test-Path \"$FRONTEND\\\\node_modules\")",
+      "PowerShell(Start-Process \"cmd.exe\" -ArgumentList \"/k npm run start -- --host 0.0.0.0 --port 4200\" -WorkingDirectory $FRONTEND)",
+      "PowerShell($FRONTEND = \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final-main\\\\esprit-connect-main\\\\esprit-connect\\\\auth\\\\frontend\")",
+      "PowerShell($maxWait = 90; $elapsed = 0; while \\($elapsed -lt $maxWait\\) { try { $r = Invoke-WebRequest -Uri \"http://localhost:8081/api/auth/health\" -TimeoutSec 3 -ErrorAction Stop; Write-Output \"Backend UP: $\\($r.StatusCode\\)\"; break } catch { $elapsed += 5; Start-Sleep -Seconds 5; Write-Output \"Waiting for backend... ${elapsed}s\" } })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:8081/api/swagger-ui/index.html\" -TimeoutSec 5; Write-Output \"Backend responds: $\\($r.StatusCode\\)\" } catch { Write-Output \"Backend error: $_\" }; try { $r2 = Invoke-WebRequest -Uri \"http://localhost:4200\" -TimeoutSec 5; Write-Output \"Frontend responds: $\\($r2.StatusCode\\)\" } catch { Write-Output \"Frontend error: $_\" })",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8081/api/swagger-ui/index.html\" -TimeoutSec 5 -UseBasicParsing)",
+      "PowerShell($ProgressPreference = \"SilentlyContinue\")",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:4200\" -TimeoutSec 5 -UseBasicParsing)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\" -Recurse -Depth 3)",
+      "Bash(Select-Object FullName)",
+      "PowerShell($MVN = \"C:\\\\Users\\\\LENOVO\\\\.m2\\\\wrapper\\\\dists\\\\apache-maven-3.9.14\\\\ed7edd442f634ac1c1ef5ba2b61b6d690b5221091f1a8e1123f5fadcc967520d\\\\bin\\\\mvn.cmd\"; $POM = \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final-main\\\\esprit-connect-main\\\\esprit-connect\\\\auth\\\\backend\\\\pom.xml\"; & $MVN -f $POM compile -q 2>&1 | Select-Object -Last 20)",
+      "PowerShell(Get-Process -Id 1656 -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force)",
+      "PowerShell($MVN = \"C:\\\\Users\\\\LENOVO\\\\.m2\\\\wrapper\\\\dists\\\\apache-maven-3.9.14\\\\ed7edd442f634ac1c1ef5ba2b61b6d690b5221091f1a8e1123f5fadcc967520d\\\\bin\\\\mvn.cmd\"; $BACKEND = \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final-main\\\\esprit-connect-main\\\\esprit-connect\\\\auth\\\\backend\"; $env:MAIL_ENABLED = \"false\"; Start-Process \"cmd.exe\" -ArgumentList \"/k `\"`\"$MVN`\" -f `\"$BACKEND\\\\pom.xml`\" spring-boot:run`\"\" -WorkingDirectory $BACKEND; Write-Output \"Backend restarting...\")",
+      "PowerShell($maxWait = 90; $elapsed = 0; while \\($elapsed -lt $maxWait\\) { $ProgressPreference = \"SilentlyContinue\"; try { $r = Invoke-WebRequest -Uri \"http://localhost:8081/api/auth/login\" -Method POST -Body '{\"email\":\"x\",\"password\":\"x\"}' -ContentType \"application/json\" -UseBasicParsing -ErrorAction Stop; break } catch { if \\($_.Exception.Response\\) { Write-Output \"Backend UP\"; break } else { $elapsed += 5; Start-Sleep -Seconds 5; Write-Output \"Waiting... ${elapsed}s\" } } })",
+      "PowerShell($ProgressPreference = \"SilentlyContinue\"; $body = '{\"email\":\"test@esprit.tn\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:8081/api/auth/linkedin/forgot-password\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing; $r.Content)",
+      "PowerShell($MVN = \"C:\\\\Users\\\\LENOVO\\\\.m2\\\\wrapper\\\\dists\\\\apache-maven-3.9.14\\\\ed7edd442f634ac1c1ef5ba2b61b6d690b5221091f1a8e1123f5fadcc967520d\\\\bin\\\\mvn.cmd\"; $BACKEND = \"c:\\\\Users\\\\LENOVO\\\\Downloads\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final_LiveRoom-main\\\\EspritConnect_Final-main\\\\esprit-connect-main\\\\esprit-connect\\\\auth\\\\backend\"; $env:SMTP_USERNAME = \"rahmaniameni12@gmail.com\"; $env:SMTP_PASSWORD = \"omdiaxuvmgdplykz\"; $env:MAIL_ENABLED = \"true\"; $env:FRONTEND_URL = \"http://localhost:4200\"; Start-Process \"cmd.exe\" -ArgumentList \"/k `\"`\"$MVN`\" -f `\"$BACKEND\\\\pom.xml`\" spring-boot:run`\"\" -WorkingDirectory $BACKEND; Write-Output \"Backend restarting with SMTP...\")",
+      "PowerShell($elapsed = 0; while \\($elapsed -lt 90\\) { $ProgressPreference = \"SilentlyContinue\"; try { $r = Invoke-WebRequest -Uri \"http://localhost:8081/api/auth/login\" -Method POST -Body '{\"email\":\"x\",\"password\":\"x\"}' -ContentType \"application/json\" -UseBasicParsing -ErrorAction Stop; break } catch { if \\($_.Exception.Response\\) { Write-Output \"Backend UP\"; break } else { $elapsed += 5; Start-Sleep -Seconds 5; Write-Output \"Waiting... ${elapsed}s\" } } })",
+      "PowerShell($ProgressPreference = \"SilentlyContinue\"; $body = '{\"email\":\"rahmaniameni12@gmail.com\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:8081/api/auth/linkedin/forgot-password\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing; $r.Content)",
+      "PowerShell(Get-Process -Name \"java\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)"
+    ]
+  }
+}
